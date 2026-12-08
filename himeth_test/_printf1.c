@@ -7,7 +7,7 @@
 
 int print_percent(void)
 {
-        write (fd: 1, buf: "%", n: 1);
+        write (1, "%", 1);
         return(1);
 }
 
@@ -17,7 +17,7 @@ int print_char(int c)
 
         ch = c;
 
-        return(write(fd: 1, buf: &ch, n: 1));
+        return(write(1, &ch, 1));
 
 }
 
@@ -29,7 +29,7 @@ int print_format(char specifier, va_list args)
         count = 0;
 
         if (specifier == 'c')
-                count += print_char(c: va_arg(args, int));
+                count += print_char(va_arg(args, int));
         else if (specifier == '%')
                 count += print_percent();
         return count;
@@ -50,11 +50,11 @@ int _printf(const char *format,...)
                 if (*format == '%')
                 {
                         format++;
-                        count += print_format(specifier: (*format), args);
+                        count += print_format((*format), args);
                 }
                 else
                 {
-                        write(fd: 0, buf: format, n: 1);
+                        write(0, format, 1);
                         count++;
                 }
                 format++;
