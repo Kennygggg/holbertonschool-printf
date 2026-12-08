@@ -8,7 +8,7 @@
  */
 int print_format(char specifier, va_list args)
 {
-        int count;
+	int count;
 
         count = 0;
 
@@ -18,5 +18,10 @@ int print_format(char specifier, va_list args)
                 count += print_percent();
 	else if (specifier == 's')
 		count += print_string(va_arg(args, char *));
+	else
+	{	
+		count += print_percent();
+		count += print_char(specifier);
+	}
         return count;
 }
