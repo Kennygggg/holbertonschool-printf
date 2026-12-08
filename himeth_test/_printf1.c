@@ -3,37 +3,9 @@
 #include <stdlib.h>
 #include "main.h"
 #include <stdarg.h>
-
-
-int print_percent(void)
-{
-        write (1, "%", 1);
-        return(1);
-}
-
-int print_char(int c)
-{
-        char ch;
-
-        ch = c;
-
-        return(write(1, &ch, 1));
-
-}
-
-
-int print_format(char specifier, va_list args)
-{
-        int count;
-
-        count = 0;
-
-        if (specifier == 'c')
-                count += print_char(va_arg(args, int));
-        else if (specifier == '%')
-                count += print_percent();
-        return count;
-}
+/**
+ *
+ */
 
 int _printf(const char *format,...)
 {
