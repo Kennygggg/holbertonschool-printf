@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include "main.h"
+#include <stdarg.h>
+/**
+ *
+ */
+
+int _printf(const char *format,...)
+{
+        va_list args;
+        int count;
+
+        va_start(args, format);
+        count = 0;
+        if (format == NULL)
+                return(-1);
+
+        while (*format != '\0')
+        {
+                if (*format == '%')
+                {
+                        format++;
+                        count += print_format((*format), args);
+                }
+                else
+                {
+                        write(1, format, 1);
+                        count++;
+                }
+                format++;
+        }
+        va_end(args);
+	return(count);
+}
