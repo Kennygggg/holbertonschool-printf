@@ -20,3 +20,19 @@ int print_char(int c)
 
         return(write(1, &ch, 1));
 }
+
+int print_string(const char *str)
+{
+	int index;
+	int write_count;
+
+	index = 0;
+	write_count = 0;
+
+	while (str[index] != '\0')
+	{
+		write_count += write(1, &str[index], 1);
+		index++;
+	}
+	return (write_count);
+}
