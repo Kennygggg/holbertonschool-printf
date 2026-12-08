@@ -29,6 +29,9 @@ int print_string(const char *str)
 	index = 0;
 	write_count = 0;
 
+	if (str == NULL)
+		str = "(null)";
+	
 	while (str[index] != '\0')
 	{
 		write_count += write(1, &str[index], 1);
