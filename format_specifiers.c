@@ -39,3 +39,66 @@ int print_string(const char *str)
 	}
 	return (write_count);
 }
+
+int print_number(int number)
+{
+	unsigned int positive_num;
+	int write_count;
+	int digit_count;
+
+	write_count = 0;
+	digit_count = 0;
+	
+	if (number < 0)
+	{
+		write_count = print_char('-');
+		if (write_count < 0)
+		{
+			return (-1);
+		}
+
+		positive_num = (unsigned int)(-(number + 1));
+		positive_num = (positive_num + 1);
+	}
+	else 
+	{
+		positive_num = (unsigned int)(number);
+	}
+
+	digit_count = write_digit(positive_num);
+	if (digit_count < 0)
+	{
+		return (-1);
+	}
+
+	return (write_count + digit_count);
+}
+
+int write_digit(unsigned int positive_num)
+{
+	int count_byte;
+	int write_count;
+
+	count_byte = 0;
+
+	if (positive_num >= 10)
+	{
+		count_byte = write_digit(positive_num / 10);
+		if (count_byte < 0)
+		{
+			return (-1);
+		}
+	}
+
+	write_count = 0;
+
+	write_count += print_char('0' + (positive_num % 10));
+	if (write_count < 0)
+	{
+		return (-1);
+	}
+
+	return (count_byte + write_count);
+}
+
+
