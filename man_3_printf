@@ -1,0 +1,61 @@
+_PRINTF 3 - produce formatted output
+
+SYNTAX
+#include "main.h"
+
+int _printf(const char *format,...)
+
+DESCRIPTION
+Our implementation of print of takes a variable number of arguments and and prints said arguments depending on which format speicifiers are provided and where in the format string. 
+
+It interprets the format string by looking for a '%' character to identify the start of a format specifier and then reads the next character to identify which format specificier to apply for the following arguments. If there is no format specifier presented it will print the characters as shown to the standard output.
+
+Output is written to the standard output using the write() system call. The function does not automatically append a newline character. 
+
+Unsupported conversion specifiers are printed literally, including the preceding precent character.  
+
+CONVERSION SPECIFIERS
+The following conversion specificiers are supported: 
+%d and %i
+Prints a signed decimal integer
+%s
+Prints a string. 
+%c
+Prints a character. 
+%%
+Prints a literal Percent character
+
+RETURN VALUE
+On success, the function returns the number of character printed(excluding the terminating null byte.)
+If the format string is NULL, or ends with an incomplete conversion specifier, the function returns -1. 
+
+ERRORS
+The function returns -1 when: 
+
+NULL format
+The format string passed to the function is NULL
+
+Incomplete conversion
+The format string ends with a percent character (%). 
+
+EXAMPLES
+#include "main.h"
+int main(void)
+{
+	_printf("Hello World\\n");
+    	_printf("Character: %c\\n", 'A');
+    	_printf("String: %s\\n", "Hello");
+    	_printf("Null string: %s\\n", NULL);
+    	_printf("Number: %d\\n", 42);
+    	_printf("Negative: %i\\n", -42);
+    	_printf("Percent: %%\\n");
+
+    	return (0);
+}
+
+AUTHORS 
+Written by Himeth Peiris and Ken Nguyen
+
+SEE ALSO 
+printf (3),
+write(2)
