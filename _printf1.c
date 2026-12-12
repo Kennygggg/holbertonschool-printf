@@ -4,7 +4,10 @@
 #include "main.h"
 #include <stdarg.h>
 /**
+ * _printf - prints characters from list
+ * @format: pointer to start of list
  *
+ * Return - Number of character printed
  */
 
 int _printf(const char *format,...)
