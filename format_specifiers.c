@@ -4,14 +4,21 @@
 #include "main.h"
 #include <stdarg.h>
 /**
+ * print_percent - Writes a percent symbol to stdout
  *
+ * return - 1 (number of bytes written)
  */
 int print_percent(void)
 {
         write (1, "%", 1);
         return(1);
 }
-
+/**
+ * print_char - Writes a character to stdout
+ * @c: The character to print
+ *
+ * Return: 1 (number of bytes written).
+ */
 int print_char(int c)
 {
         char ch;
@@ -20,7 +27,12 @@ int print_char(int c)
 
         return(write(1, &ch, 1));
 }
-
+/**
+ * print_string - Writes a string to stdout 
+ * @str: Pointer to a string of characters
+ *
+ * Return: Number of bytes written.
+ */
 int print_string(const char *str)
 {
 	int index;
@@ -39,7 +51,11 @@ int print_string(const char *str)
 	}
 	return (write_count);
 }
-
+/**
+ * print_number - Writes a number to stdout
+ * @number - Number to write
+ *
+ */
 int print_number(int number)
 {
 	unsigned int positive_num;
